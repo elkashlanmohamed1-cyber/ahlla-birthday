@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>من محمد إلى أهلة</title>
+<meta name="theme-color" content="#f4efec">
+<style>
+:root{
+  --ink:#4d3533; --ink2:rgba(77,53,51,.7); --ink3:rgba(77,53,51,.5); --ink4:rgba(77,53,51,.2);
+  --page:#fdfcfb; --sand:#f4efec; --muted:#f6f2ef; --hairline:rgba(77,53,51,.1); --terracotta:#c95f5b;
+  --font:"SF Arabic","Geeza Pro","Noto Sans Arabic","Segoe UI","Dubai",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--sand);font-family:var(--font);color:var(--ink);-webkit-text-size-adjust:100%}
+.card{background:var(--page);max-width:560px;margin:0 auto;padding:28px 24px 24px;min-height:100vh}
+@media (min-width:768px){.card{margin:24px auto;min-height:0;border-radius:24px;padding:36px}}
+.page{display:flex;flex-direction:column;gap:14px;padding:6px 0 4px}
+.kicker{margin:0;font-size:13px;line-height:20px;color:var(--ink3);letter-spacing:.01em}
+.title{margin:-6px 0 2px;font-size:clamp(26px,7.4vw,34px);line-height:1.35;font-weight:600;color:var(--ink)}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:336px;padding:18px;border-radius:24px;background:radial-gradient(115% 85% at 50% 6%,#fdf7f1 0%,#f8efe6 52%,#f4e7da 100%);overflow:hidden}
+.scene{position:absolute;inset:0}
+.star{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+.orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 42%,#fff8e2 0%,#f0c778 38%,rgba(227,109,66,.16) 68%,rgba(227,109,66,0) 72%);box-shadow:0 0 18px rgba(216,183,106,.5),0 0 44px rgba(227,109,66,.14);animation-name:float;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate;transition:opacity .42s ease,transform .42s ease}
+.star:active .orb{transform:scale(.86)}
+.star.is-taken{cursor:default}
+.star.is-taken .orb{background:none;box-shadow:none;border:1px solid rgba(201,95,91,.22);animation:none;opacity:.75}
+.star:focus{outline:none}
+.star:focus-visible,.again:focus-visible{outline:2px solid rgba(201,95,91,.55);outline-offset:3px}
+.meter{display:flex;align-items:center;gap:12px;padding:0 2px}
+.dots{display:flex;gap:7px;flex:1}
+.dot{flex:1;height:3px;border-radius:2px;background:var(--ink4);transition:background .32s ease,transform .32s ease}
+.dot.is-full{background:var(--terracotta);transform:scaleY(1.6)}
+.count{margin:0;font-size:13px;line-height:20px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{margin:0;font-size:14px;line-height:24px;color:var(--ink2);text-align:center;min-height:24px}
+.cake{width:min(100%,320px);height:auto;display:block}
+.stage-wish{min-height:248px}
+.stage-wish .cake{width:min(100%,264px)}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flicker 1.15s ease-in-out infinite}
+.puff{transform-box:fill-box;transform-origin:50% 100%;opacity:0}
+.candle.is-out .puff-1{animation:smoke 1.7s ease-out forwards}
+.candle.is-out .puff-2{animation:smoke 1.7s ease-out .12s forwards}
+.candle.is-out .puff-3{animation:smoke 1.7s ease-out .24s forwards}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.piece{position:absolute;top:-6%;width:6px;height:11px;border-radius:2px;opacity:.9;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite}
+.piece.tall{height:15px;width:4px}
+.wish{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:8px 6px 2px}
+.from{margin:0;font-size:15px;line-height:26px;font-weight:500;color:var(--ink2);animation:rise .9s ease-out both}
+.greeting{margin:0;font-size:clamp(21px,6.2vw,27px);line-height:1.85;font-weight:600;color:var(--ink);animation:rise .9s ease-out .18s both}
+.sign{display:flex;align-items:center;justify-content:center;padding:6px 0 2px;animation:rise .9s ease-out .48s both}
+.mark{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);direction:ltr}
+.again{align-self:center;margin:2px 0 6px;padding:10px 18px;min-height:44px;border:1px solid var(--hairline);border-radius:999px;background:transparent;color:var(--ink2);font-family:var(--font);font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.again:active{background:var(--muted)}
+[hidden]{display:none !important}
+@keyframes float{from{transform:translateY(-7px) rotate(-3deg)}to{transform:translateY(7px) rotate(3deg)}}
+@keyframes flicker{0%,100%{transform:translateY(0) scale(1,1);opacity:.94}45%{transform:translateY(-1.6px) scale(.93,1.07);opacity:1}70%{transform:translateY(-.6px) scale(1.03,.97);opacity:.97}}
+@keyframes smoke{0%{opacity:.45;transform:translateY(0) scale(.7)}100%{opacity:0;transform:translateY(-30px) scale(1.6)}}
+@keyframes fall{from{top:-6%;transform:rotate(0)}to{top:106%;transform:rotate(520deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media (min-width:768px){.stage{min-height:380px}.stage-wish{min-height:320px}.greeting{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.orb,.flame,.piece,.greeting,.from,.sign{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <section class="page" id="p-gather">
+    <p class="kicker">حاجة صغيرة قبل ما نبدأ</p>
+    <h1 class="title">لمّي النجوم</h1>
+    <div class="stage"><div class="scene" id="scene"></div></div>
+    <div class="meter"><div class="dots" id="dots" aria-hidden="true"></div><p class="count" id="count" aria-live="polite">٠ من ٧</p></div>
+    <p class="hint" id="hint">دوسي على كل نجمة تنوّر</p>
+  </section>
+
+  <section class="page" id="p-cake" hidden>
+    <p class="kicker">باقي حاجة واحدة</p>
+    <h1 class="title">خدي نفس صغير</h1>
+    <div class="stage" id="cake-stage"></div>
+    <p class="hint" id="cake-hint">دوسي على كل شمعة</p>
+  </section>
+
+  <section class="page" id="p-wish" hidden>
+    <div class="stage stage-wish">
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div id="cake-wish"></div>
+    </div>
+    <div class="wish">
+      <p class="from">من محمد إلى أهلة</p>
+      <h1 class="greeting">أتمنى لك يوم ميلاد سعيد، وأتمنى لك حياة كريمة وسعيدة، وأشوفك دائماً في أعلى المناصب.</h1>
+    </div>
+    <div class="sign"><span class="mark">Ahlla</span></div>
+    <button type="button" class="again" id="again">تاني من الأول</button>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  var TOTAL = 7;
+  var STARS = [
+    {x:17,y:26,size:30,drift:8.6,delay:-0.4},
+    {x:46,y:15,size:26,drift:10.2,delay:-2.4},
+    {x:78,y:28,size:34,drift:9.4,delay:-1.2},
+    {x:28,y:55,size:28,drift:11.4,delay:-3.6},
+    {x:60,y:45,size:32,drift:8.2,delay:-0.9},
+    {x:86,y:64,size:27,drift:10.8,delay:-4.2},
+    {x:36,y:80,size:30,drift:9.8,delay:-2.0}
+  ];
+  var NOTES = [523.25,587.33,659.25,783.99,880,1046.5,1174.66];
+  var CANDLES = [74,97,120,143,166];
+  var COLORS = ['#c95f5b','#d8b76a','#d99091','#a8af6d','#e36d42'];
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  var taken = STARS.map(function(){return false;});
+  var out = CANDLES.map(function(){return false;});
+  var ctx = null;
+
+  function ar(n){ return String(n).split('').map(function(d){return AR[+d];}).join(''); }
+
+  function tone(freq, opts){
+    opts = opts || {};
+    try {
+      var Ctor = window.AudioContext || window.webkitAudioContext;
+      if (!Ctor) return;
+      if (!ctx) ctx = new Ctor();
+      if (ctx.state === 'suspended') ctx.resume();
+      var now = ctx.currentTime, dur = opts.dur || 0.6;
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = opts.type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(opts.gain || 0.07, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(now); osc.stop(now + dur + 0.05);
+    } catch (e) {}
+  }
+
+  function cakeSVG(interactive){
+    var s = '<svg class="cake" viewBox="0 0 240 210" role="img" aria-label="تورتة عليها خمس شمعات">' +
+      '<defs>' +
+      '<radialGradient id="glow" cx="50%" cy="50%" r="50%">' +
+      '<stop offset="0%" stop-color="#e36d42" stop-opacity="0.26"/>' +
+      '<stop offset="60%" stop-color="#e36d42" stop-opacity="0.08"/>' +
+      '<stop offset="100%" stop-color="#e36d42" stop-opacity="0"/>' +
+      '</radialGradient>' +
+      '<radialGradient id="flame" cx="50%" cy="62%" r="58%">' +
+      '<stop offset="0%" stop-color="#fff6d6"/><stop offset="55%" stop-color="#f3b952"/><stop offset="100%" stop-color="#e36d42"/>' +
+      '</radialGradient></defs>' +
+      '<ellipse cx="120" cy="188" rx="98" ry="11" fill="#c95f5b" opacity="0.09"/>' +
+      '<ellipse cx="120" cy="183" rx="88" ry="8" fill="#efe1d3"/>' +
+      '<rect x="36" y="118" width="168" height="58" rx="12" fill="#fbf2e8"/>' +
+      '<rect x="36" y="112" width="168" height="20" rx="10" fill="#c95f5b"/>' +
+      [58,92,124,158,184].map(function(cx,i){return '<circle cx="'+cx+'" cy="132" r="'+(i%2?5:7)+'" fill="#c95f5b"/>';}).join('') +
+      '<rect x="58" y="72" width="124" height="50" rx="11" fill="#fbf2e8"/>' +
+      '<rect x="58" y="66" width="124" height="16" rx="8" fill="#d99091"/>' +
+      [78,106,134,162].map(function(cx,i){return '<circle cx="'+cx+'" cy="82" r="'+(i%2?4.5:6)+'" fill="#d99091"/>';}).join('');
+
+    CANDLES.forEach(function(cx,i){
+      var isOut = out[i];
+      s += '<g class="candle'+(isOut?' is-out':'')+'">' +
+        '<rect x="'+(cx-3.5)+'" y="36" width="7" height="32" rx="3" fill="#d8b76a"/>' +
+        '<rect x="'+(cx-0.75)+'" y="30" width="1.5" height="7" fill="#4d3533" opacity="0.7"/>';
+      if (isOut) {
+        s += '<g><circle class="puff puff-1" cx="'+cx+'" cy="24" r="3" fill="#8c7a6f"/>' +
+             '<circle class="puff puff-2" cx="'+(cx+3)+'" cy="22" r="2.4" fill="#8c7a6f"/>' +
+             '<circle class="puff puff-3" cx="'+(cx-3)+'" cy="20" r="2" fill="#8c7a6f"/></g>';
+      } else {
+        s += '<circle cx="'+cx+'" cy="24" r="15" fill="url(#glow)"/>' +
+             '<ellipse class="flame" cx="'+cx+'" cy="23" rx="4.2" ry="7.6" fill="url(#flame)" style="animation-delay:'+(i*0.17)+'s"/>';
+      }
+      if (interactive) {
+        s += '<rect x="'+(cx-13)+'" y="8" width="26" height="62" fill="transparent" data-candle="'+i+'" role="button" tabindex="0" ' +
+             'aria-label="'+(isOut?'شمعة مطفية':'شمعة مولعة')+'" style="cursor:'+(isOut?'default':'pointer')+';outline:none"/>';
+      }
+      s += '</g>';
+    });
+    return s + '</svg>';
+  }
+
+  var scene = document.getElementById('scene');
+  var dots = document.getElementById('dots');
+  var countEl = document.getElementById('count');
+  var hint = document.getElementById('hint');
+  var cakeStage = document.getElementById('cake-stage');
+  var cakeHint = document.getElementById('cake-hint');
+  var cakeWish = document.getElementById('cake-wish');
+  var confetti = document.getElementById('confetti');
+  var pGather = document.getElementById('p-gather');
+  var pCake = document.getElementById('p-cake');
+  var pWish = document.getElementById('p-wish');
+
+  STARS.forEach(function(st,i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'star';
+    b.style.left = st.x + '%';
+    b.style.top = st.y + '%';
+    b.style.width = st.size + 'px';
+    b.style.height = st.size + 'px';
+    b.setAttribute('aria-label','نجمة');
+    var o = document.createElement('span');
+    o.className = 'orb';
+    o.style.animationDelay = st.delay + 's';
+    o.style.animationDuration = st.drift + 's';
+    b.appendChild(o);
+    b.addEventListener('click', function(){ collect(i, b); });
+    scene.appendChild(b);
+  });
+
+  STARS.forEach(function(){
+    var d = document.createElement('span');
+    d.className = 'dot';
+    dots.appendChild(d);
+  });
+
+  for (var i = 0; i < 34; i++) {
+    var p = document.createElement('span');
+    p.className = 'piece' + (i % 3 === 0 ? ' tall' : '');
+    p.style.left = ((i * 29 + 7) % 100) + '%';
+    p.style.background = COLORS[i % 5];
+    p.style.animationDelay = (((i * 17) % 40) / 10) + 's';
+    p.style.animationDuration = (3.4 + ((i * 11) % 30) / 10) + 's';
+    confetti.appendChild(p);
+  }
+
+  function gathered(){ return taken.filter(Boolean).length; }
+  function blown(){ return out.filter(Boolean).length; }
+
+  function paintMeter(){
+    var n = gathered();
+    Array.prototype.forEach.call(dots.children, function(d, i){ d.className = 'dot' + (i < n ? ' is-full' : ''); });
+    countEl.textContent = ar(n) + ' من ' + ar(TOTAL);
+    hint.textContent = n === TOTAL ? 'خلاص، كلهم معاك' : 'دوسي على كل نجمة تنوّر';
+  }
+
+  function collect(i, btn){
+    if (taken[i]) return;
+    taken[i] = true;
+    btn.classList.add('is-taken');
+    btn.disabled = true;
+    btn.setAttribute('aria-label','نجمة اتلمّت');
+    btn.setAttribute('aria-pressed','true');
+    tone(NOTES[Math.min(gathered(), NOTES.length - 1)], {dur:0.75});
+    paintMeter();
+    if (gathered() === TOTAL) setTimeout(showCake, 900);
+  }
+
+  function showCake(){
+    pGather.hidden = true;
+    pCake.hidden = false;
+    cakeStage.innerHTML = cakeSVG(true);
+    cakeHint.textContent = 'دوسي على كل شمعة';
+    window.scrollTo(0, 0);
+  }
+
+  function blow(i){
+    if (out[i]) return;
+    out[i] = true;
+    tone(196, {dur:0.3, type:'triangle', gain:0.05});
+    cakeStage.innerHTML = cakeSVG(true);
+    if (blown() === CANDLES.length) {
+      cakeHint.textContent = '…';
+      tone(392, {dur:1.4, gain:0.05});
+      setTimeout(function(){
+        pCake.hidden = true;
+        pWish.hidden = false;
+        cakeWish.innerHTML = cakeSVG(false);
+        [523.25,659.25,783.99].forEach(function(f,i){ setTimeout(function(){ tone(f,{dur:1.3,gain:0.05}); }, i*170); });
+        window.scrollTo(0, 0);
+      }, 950);
+    }
+  }
+
+  cakeStage.addEventListener('click', function(e){
+    var el = e.target.closest('[data-candle]');
+    if (el) blow(+el.getAttribute('data-candle'));
+  });
+  cakeStage.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var el = e.target.closest('[data-candle]');
+    if (el) { e.preventDefault(); blow(+el.getAttribute('data-candle')); }
+  });
+
+  document.getElementById('again').addEventListener('click', function(){
+    taken = STARS.map(function(){return false;});
+    out = CANDLES.map(function(){return false;});
+    Array.prototype.forEach.call(scene.children, function(b){
+      b.classList.remove('is-taken');
+      b.disabled = false;
+      b.setAttribute('aria-label','نجمة');
+      b.removeAttribute('aria-pressed');
+    });
+    paintMeter();
+    pWish.hidden = true;
+    pCake.hidden = true;
+    pGather.hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  paintMeter();
+
+  var search = window.location.search;
+  if (search.indexOf('phase=wish') !== -1) {
+    out = CANDLES.map(function(){return true;});
+    taken = STARS.map(function(){return true;});
+    paintMeter();
+    pGather.hidden = true; pWish.hidden = false;
+    cakeWish.innerHTML = cakeSVG(false);
+  } else if (search.indexOf('phase=cake') !== -1) {
+    taken = STARS.map(function(){return true;});
+    paintMeter();
+    showCake();
+  }
+})();
+</script>
+</body>
+</html>
